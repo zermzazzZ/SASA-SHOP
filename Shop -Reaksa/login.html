@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login - SASA Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f5f5f5;
+}
+
+/* Top bar */
+.top {
+  background: #ee4d2d;
+  color: white;
+  padding: 12px 50px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Layout */
+.container {
+  display: flex;
+  height: 90vh;
+}
+
+/* Left banner */
+.left {
+  flex: 1;
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.left h1 {
+  font-size: 45px;
+}
+
+/* Right login */
+.right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Box */
+.box {
+  width: 350px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.box h2 {
+  margin-bottom: 20px;
+}
+
+/* Input */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+input:focus {
+  border-color: #ee4d2d;
+  outline: none;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #ee4d2d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  margin: 15px 0;
+  color: #aaa;
+}
+
+/* Social */
+.social button {
+  background: white;
+  border: 1px solid #ddd;
+  color: black;
+  margin-top: 10px;
+}
+
+/* Footer text */
+.text {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+a {
+  color: #ee4d2d;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+  <div>🛒 SASA Shop</div>
+  <div>Help | English</div>
+</div>
+
+<div class="container">
+
+  <!-- Left -->
+  <div class="left">
+    <div>
+      <h1>Welcome Back 🛍️</h1>
+      <p>Shop everything you love</p>
+    </div>
+  </div>
+
+  <!-- Right -->
+  <div class="right">
+    <div class="box">
+      <h2>Login</h2>
+
+      <input type="text" id="user" placeholder="Username">
+      <input type="password" id="pass" placeholder="Password">
+
+      <button onclick="login()">Login</button>
+
+      <div class="divider">OR</div>
+
+      <div class="social">
+        <button>🔵 Login with Facebook</button>
+        <button>🔴 Login with Google</button>
+      </div>
+
+      <div class="text">
+        New user? <a href="#" onclick="signup()">Sign up</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function signup() {
+  let u = user.value;
+  let p = pass.value;
+
+  if (!u || !p) {
+    alert("Fill all info ❗");
+    return;
+  }
+
+  localStorage.setItem("user", u);
+  localStorage.setItem("pass", p);
+
+  alert("Signup success ✅");
+}
+
+function login() {
+  let u = user.value;
+  let p = pass.value;
+
+  if (u === localStorage.getItem("user") &&
+      p === localStorage.getItem("pass")) {
+
+    localStorage.setItem("login", "true");
+    window.location.href = "shop.html";
+
+  } else {
+    alert("Wrong login ❌");
+  }
+}
+</script>
+
+</body>
+</html>
